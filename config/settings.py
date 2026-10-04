@@ -37,6 +37,9 @@ INSTALLED_APPS = [
     'profiles',
     'weights',
     'meals',
+    'challenges',
+    'workouts',
+    'content',
 ]
 
 MIDDLEWARE = [
