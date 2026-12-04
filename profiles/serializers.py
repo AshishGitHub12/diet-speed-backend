@@ -99,12 +99,31 @@ class Step8Serializer(serializers.ModelSerializer):
         fields = ["sleep_hours", "smokes", "consumes_alcohol"]
 
 
+
 class Step9Serializer(serializers.ModelSerializer):
-    """Final step — goal, plan preference, optional target weight (91% / 100%)"""
+    """Final step — goal, plan preference, optional target weight."""
 
     class Meta:
         model = UserProfile
         fields = ["goal", "looking_for", "target_weight"]
+
+    def validate(self, attrs):
+        goal = attrs.get("goal", self.instance.goal)
+        looking_for = attrs.get("looking_for", self.instance.looking_for)
+
+        errors = {}
+
+        if not goal:
+            errors["goal"] = "Please select your goal."
+
+        if not looking_for:
+            errors["looking_for"] = "Please select your plan preference."
+
+        if errors:
+            raise serializers.ValidationError(errors)
+
+        return attrs
+
 
 
 class ProfileSerializer(serializers.ModelSerializer):
